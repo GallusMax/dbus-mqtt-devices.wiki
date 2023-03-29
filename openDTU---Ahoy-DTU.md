@@ -1,3 +1,18 @@
-This is about integrating the Hoymiles Module Inverter as pvinverter Instances. There are ESPxx Controller Projects publishing current values on mqtt. No question each of them feeds its own bunch of topics. I found the Ahoy solution convincing.
+This is about integrating the Hoymiles Module Inverter as pvinverter Instances. There are ESPxx Controller Projects publishing current values on mqtt. No question each of them feeds its own bunch of topics. I found the Ahoy DTU solution convincing. Its comes with a web installer which supports several ESP boards.
+* [Ahoy DTU Web Installer](https://ahoydtu.de/web_install/)
+
 
 Here I will describe how to mangle these publications in order to feed into victron pvinverter topics. Spoiler: NodeRed is your friend.
+
+There are two steps to be done.
+1. Registering with the service sends the available PV inverters. From the returned portalId and deviceInstance the update topics are generated. e.g. "W/<portalId>/pvinverter/<deviceInstance>/Power"
+
+2. Incoming updates from the AhoyDTU are just converted and sent to the registered device
+
+Currently the registration is done manuaually, this allows for simple unregistration if wanted. This could become an automatic registration on appearing inverters.
+
+Currently the connection status of the AhoyDTU or the inverters (they disappear during night) does not affect registration status.
+
+Currently the firmware value of the inverter instances is not taken into account, because it cannot be assigned to the inverter instance, but only to the DBus device.
+
+ 
