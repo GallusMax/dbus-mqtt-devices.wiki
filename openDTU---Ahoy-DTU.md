@@ -7,7 +7,15 @@ Here I will describe how to mangle these publications in order to feed into vict
 There are two steps to be done.
 1. Registering with the service sends the available PV inverters. From the returned portalId and deviceInstance the update topics are generated. e.g. "W/<portalId>/pvinverter/<deviceInstance>/Power"
 
-2. Incoming updates from the AhoyDTU are just converted and sent to the registered device
+2. Incoming updates from the AhoyDTU are just converted and sent to the registered device. The value only shows up, if it is associated to one of the phases (L1 here)(!)
+
+inverter/MC1/ch0/YieldDay |   | /Ac/L1/Energy/Forward | <- kWh |  
+-- | -- | -- | -- | --
+inverter/MC1/ch0/P_AC |   | /Ac/L1/Power | <- W |  
+-- | -- | -- | -- | --
+inverter/MC1/ch0/P_AC |   | /Ac/Power | <- W |  
+
+
 
 Currently the registration is done manuaually, this allows for simple unregistration if wanted. This could become an automatic registration on appearing inverters.
 
